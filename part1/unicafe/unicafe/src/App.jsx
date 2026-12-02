@@ -1,5 +1,18 @@
 import { useState } from 'react'
 
+const Statistics = ({ good, neutral, bad}) => {
+  return (
+    <>
+      <p>good {good}</p>
+      <p>neutral {neutral}</p>
+      <p>bad {bad}</p>
+      <p>all {good + bad + neutral}</p>
+      <p>average {(good - bad) / (good + neutral + bad)}</p>
+      <p>positive {good / (good + neutral + bad) * 100} %</p>
+    </>
+  )
+}
+
 const App = () => {
   const TITLE = 'give feedback'
   const STATISTICS = 'statistics'
@@ -16,12 +29,7 @@ const App = () => {
       <button onClick={() => {setNeutral(neutral + 1)}}>neutral</button>
       <button onClick={() => {setBad(bad + 1)}}>bad</button>
       <h1>{STATISTICS}</h1>
-      <p>good {good}</p>
-      <p>neutral {neutral}</p>
-      <p>bad {bad}</p>
-      <p>all {good + bad + neutral}</p>
-      <p>average {(good - bad) / (good + neutral + bad)}</p>
-      <p>positive {good / (good + neutral + bad) * 100} %</p>
+      <Statistics good={good} neutral={neutral} bad={bad} />
     </>
   )
 }
