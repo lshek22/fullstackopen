@@ -1,6 +1,13 @@
 import { useState } from 'react'
 
 const Statistics = ({ good, neutral, bad}) => {
+  if (good === 0 && bad === 0 && neutral === 0) {
+    return (
+      <>
+        <h3>No feedback given</h3>
+      </>
+    )  
+  }
   return (
     <>
       <p>good {good}</p>
