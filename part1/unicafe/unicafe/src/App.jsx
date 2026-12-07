@@ -1,5 +1,13 @@
 import { useState } from 'react'
 
+const StatisticLine =({ text, value }) => {
+  return (
+    <>
+      <p>{text} {value}</p>
+    </>
+  )
+}
+
 const Statistics = ({ good, neutral, bad}) => {
   if (good === 0 && bad === 0 && neutral === 0) {
     return (
@@ -10,13 +18,19 @@ const Statistics = ({ good, neutral, bad}) => {
   }
   return (
     <>
-      <p>good {good}</p>
-      <p>neutral {neutral}</p>
-      <p>bad {bad}</p>
-      <p>all {good + bad + neutral}</p>
-      <p>average {(good - bad) / (good + neutral + bad)}</p>
-      <p>positive {good / (good + neutral + bad) * 100} %</p>
+      <StatisticLine text="good" value={good} />
+      <StatisticLine text="neutral" value={neutral} />
+      <StatisticLine text="bad" value={bad} />
+      <StatisticLine text="all" value={good + bad + neutral} />
+      <StatisticLine text="average" value={(good - bad) / (good + neutral + bad)} />
+      <StatisticLine text="positive" value={String(good / (good + neutral + bad) * 100) + " %"} />
     </>
+  )
+}
+
+const Button = ({ text, value, fn}) => {
+  return (
+    <button onClick={() => {fn(value + 1)}}>{text}</button>
   )
 }
 
@@ -32,9 +46,9 @@ const App = () => {
   return (
     <>
       <h1>{TITLE}</h1>
-      <button onClick={() => {setGood(good + 1)}}>good</button>
-      <button onClick={() => {setNeutral(neutral + 1)}}>neutral</button>
-      <button onClick={() => {setBad(bad + 1)}}>bad</button>
+      <Button text="good" value={good} fn={setGood} />
+      <Button text="neutral" value={neutral} fn={setNeutral} />
+      <Button text="bad" value={bad} fn={setBad} />
       <h1>{STATISTICS}</h1>
       <Statistics good={good} neutral={neutral} bad={bad} />
     </>
