@@ -9,10 +9,9 @@ const Course = ({ course }) => {
       <Content parts={course.parts} />
       <Total
         total={
-          course.parts[0].exercises +
-          course.parts[1].exercises +
-          course.parts[2].exercises +
-          course.parts[3].exercises  
+          course.parts.reduce(
+            (sum, part) => sum + part.exercises, 0
+          ) 
         }
       />
     </div>
